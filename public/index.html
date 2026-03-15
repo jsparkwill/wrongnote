@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수능 대비 AI 오답노트</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="eyebrow">SUNEUNG AI WRONG NOTE</div>
+      <h1>수능 대비 AI 오답노트</h1>
+      <p class="sub">서버 연결형 PWA · 카메라 촬영 + 갤러리 불러오기 + 실제 이미지 분석</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">홈</button>
+      <button class="tab" data-tab="register">오답 등록</button>
+      <button class="tab" data-tab="timeline">날짜별</button>
+      <button class="tab" data-tab="patterns">유형별</button>
+      <button class="tab" data-tab="print">출력</button>
+      <button class="tab" data-tab="settings">설정</button>
+    </nav>
+
+    <main>
+      <section id="home" class="view active">
+        <div class="cards four" id="stats"></div>
+        <div class="cards two">
+          <div class="card">
+            <h2>최근 오답</h2>
+            <div id="recentList" class="list"></div>
+          </div>
+          <div class="card">
+            <h2>반복 유형 TOP</h2>
+            <div id="clusterTop" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="register" class="view">
+        <div class="cards two">
+          <div class="card">
+            <h2>오답 등록</h2>
+            <p class="desc">문제/풀이 사진을 구분 없이 한 번에 넣고, AI 이미지 분석으로 각 칸을 자동 채웁니다.</p>
+            <div class="info" id="serverStatus">서버 상태 확인 중...</div>
+
+            <div class="upload-actions">
+              <button class="btn primary" id="cameraBtn">카메라 촬영</button>
+              <button class="btn secondary" id="galleryBtn">갤러리 불러오기</button>
+              <input id="cameraInput" type="file" accept="image/*" capture="environment" multiple hidden>
+              <input id="galleryInput" type="file" accept="image/*" multiple hidden>
+            </div>
+
+            <div id="imagePreview" class="preview-grid"></div>
+
+            <div class="grid two-col">
+              <div>
+                <label>날짜</label>
+                <input id="f_date" type="date">
+              </div>
+              <div>
+                <label>과목</label>
+                <select id="f_subject">
+                  <option value="">AI 자동 입력</option>
+                  <option>국어</option><option>수학</option><option>영어</option><option>물리</option><option>화학</option><option>생명과학</option><option>기타</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid two-col">
+              <div>
+                <label>단원</label>
+                <input id="f_chapter" placeholder="예: 힘과 운동, 미적분, 독서">
+              </div>
+              <div>
+                <label>시험/태그</label>
+                <input id="f_exam" placeholder="예: 6월 모의, 수능특강">
+              </div>
+            </div>
+
+            <label>문제 힌트(선택)</label>
+            <textarea id="f_problemHint" placeholder="AI 분석을 돕기 위한 짧은 힌트"></textarea>
+
+            <label>풀이/오답 메모(선택)</label>
+            <textarea id="f_noteHint" placeholder="내가 어떻게 풀었는지, 어디서 틀렸는지 한 줄 메모"></textarea>
+
+            <div class="actions">
+              <button class="btn primary" id="analyzeBtn">AI 이미지 분석</button>
+              <button class="btn secondary" id="saveBtn">저장</button>
+              <button class="btn secondary" id="resetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>AI 분석 결과</h2>
+            <p class="desc">여기 들어간 값이 실제 저장됩니다. 필요하면 수정하세요.</p>
+
+            <label>문제 요약</label>
+            <textarea id="f_problem"></textarea>
+
+            <label>풀이 요약</label>
+            <textarea id="f_solution"></textarea>
+
+            <div class="grid two-col">
+              <div>
+                <label>오답 유형</label>
+                <select id="f_errorType">
+                  <option>개념 혼동</option>
+                  <option>조건 해석 실수</option>
+                  <option>식 세우기 오류</option>
+                  <option>계산 실수</option>
+                  <option>단위/부호 실수</option>
+                  <option>그래프/자료 해석 오류</option>
+                  <option>검토 부족</option>
+                </select>
+              </div>
+              <div>
+                <label>세부 패턴</label>
+                <input id="f_pattern" placeholder="예: 힘 방향/부호 처리 실수">
+              </div>
+            </div>
+
+            <label>틀린 핵심</label>
+            <textarea id="f_wrong"></textarea>
+
+            <label>복습 포인트</label>
+            <textarea id="f_review"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" class="view">
+        <div class="card">
+          <h2>날짜별 오답</h2>
+          <div id="timelineList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="patterns" class="view">
+        <div class="cards two">
+          <div class="card">
+            <h2>유형별 묶음</h2>
+            <div id="clusterList" class="list"></div>
+          </div>
+          <div class="card">
+            <h2>유형 상세</h2>
+            <div id="clusterDetail" class="muted">왼쪽에서 유형을 선택하세요.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="print" class="view">
+        <div class="cards two">
+          <div class="card">
+            <h2>A4 출력</h2>
+            <div class="grid two-col">
+              <div><label>시작일</label><input id="p_start" type="date"></div>
+              <div><label>종료일</label><input id="p_end" type="date"></div>
+            </div>
+            <button class="btn primary" id="buildPrintBtn">출력 시트 만들기</button>
+          </div>
+          <div class="card">
+            <h2>출력 미리보기</h2>
+            <div id="printPreview" class="muted">범위를 선택하세요.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="card">
+          <h2>설정 / 백업</h2>
+          <p class="desc">이 프로젝트는 서버의 <code>GEMINI_API_KEY</code> 로 이미지 분석을 수행합니다.</p>
+          <div class="actions">
+            <button class="btn secondary" id="exportBtn">데이터 백업</button>
+            <label class="btn secondary file-label">데이터 복원<input id="importInput" type="file" accept="application/json" hidden></label>
+            <button class="btn secondary" id="seedBtn">예시 데이터 복원</button>
+            <button class="btn secondary" id="clearBtn">전체 삭제</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

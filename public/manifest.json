@@ -1,0 +1,9 @@
+{
+  "name": "수능 대비 AI 오답노트",
+  "short_name": "오답노트",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f7",
+  "theme_color": "#0f172a",
+  "description": "서버 연결형 수능 대비 AI 오답노트"
+}
